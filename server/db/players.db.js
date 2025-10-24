@@ -14,6 +14,14 @@ const getAllPlayers = () => {
   return players;
 };
 
+const updatePoints = (socketId, points) => {
+  const player = players.find(p => p.id === socketId);
+  if (player) {
+    player.points += points;
+    return player;
+  }
+  return null;
+};
 /**
  * Add a new player
  * @param {string} nickname - Player's nickname
@@ -21,7 +29,7 @@ const getAllPlayers = () => {
  * @returns {Object} The created player
  */
 const addPlayer = (nickname, socketId) => {
-  const newPlayer = { id: socketId, nickname };
+  const newPlayer = { id: socketId, nickname, points: 0 };
   players.push(newPlayer);
   return newPlayer;
 };
@@ -74,6 +82,8 @@ const resetGame = () => {
   players.splice(0, players.length);
 };
 
+
+
 module.exports = {
   getAllPlayers,
   addPlayer,
@@ -82,4 +92,6 @@ module.exports = {
   findPlayersByRole,
   getGameData,
   resetGame,
+  updatePoints,
+  
 };

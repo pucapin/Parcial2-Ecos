@@ -1,4 +1,4 @@
-import { navigateTo, socket, makeRequest } from "../app.js";
+import { navigateTo, socket, makeRequest, gameHasEnded } from "../app.js";
 
 export default function renderGameGround(data) {
   const app = document.getElementById("app");
@@ -7,11 +7,14 @@ export default function renderGameGround(data) {
       <h2 id="game-nickname-display">${data.nickname}</h2>
       <p>Tu rol es:</p>
       <h2 id="role-display">${data.role}</h2>
+      <p>Puntos:</p>
+      <h2 id="points">0</h2>
       <h2 id="shout-display"></h2>
       <div id="pool-players"></div>
       <button id="shout-button">Gritar ${data.role}</button>
     </div>
   `;
+  if (gameHasEnded) return;
 
   const nickname = data.nickname;
   const polos = [];
@@ -19,6 +22,7 @@ export default function renderGameGround(data) {
   const shoutbtn = document.getElementById("shout-button");
   const shoutDisplay = document.getElementById("shout-display");
   const container = document.getElementById("pool-players");
+  const pointContain = document.getElementById("points")
 
   if (myRole !== "marco") {
     shoutbtn.style.display = "none";
@@ -41,6 +45,13 @@ export default function renderGameGround(data) {
     shoutbtn.style.display = "none";
   });
 
+const getPlayerPoints = async (id) => {
+  const data = await makeRequest(`/api/players/${id}`);
+  pointContain.textContent = data.points;
+};
+
+getPlayerPoints(socket.id);
+
   // Add event listener to the container for all buttons: this is called event delegation
   container.addEventListener("click", async function (event) {
     if (event.target.tagName === "BUTTON") {
@@ -54,7 +65,8 @@ export default function renderGameGround(data) {
 
   // Keep socket.on listeners for receiving notifications
   socket.on("notification", (data) => {
-    console.log("Notification", data);
+    if (gameHasEnded) return;
+
     if (myRole === "marco") {
       container.innerHTML =
         "<p>Haz click sobre el polo que quieres escoger:</p>";
@@ -74,6 +86,10 @@ export default function renderGameGround(data) {
 
   // Keep socket.on listeners for game over notification
   socket.on("notifyGameOver", (data) => {
+    shoutDisplay.style.display = "none";
+    if (gameHasEnded) return;
     navigateTo("/gameOver", { message: data.message, nickname });
   });
+
+  
 }

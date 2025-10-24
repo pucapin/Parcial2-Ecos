@@ -20,7 +20,6 @@ export default function renderLobbyScreen(data) {
 
   // Keep the socket.on listeners for receiving events
   socket.on("userJoined", (data) => {
-    console.log(data);
     usersCount.innerHTML = data?.players.length || 0;
   });
 
@@ -31,6 +30,6 @@ export default function renderLobbyScreen(data) {
 
   // Keep the socket.on listener for game start event
   socket.on("startGame", (role) => {
-    navigateTo("/game", { nickname: data.nickname, role });
+    navigateTo("/game", { nickname: data.nickname, role});
   });
 }

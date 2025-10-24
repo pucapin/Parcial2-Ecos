@@ -2,6 +2,7 @@ import renderHomeScreen from "./screens/homeScreen.js";
 import renderLobbyScreen from "./screens/lobbyScreen.js";
 import renderGameGround from "./screens/gameGround.js";
 import renderGameOverScreen from "./screens/gameOverScreen.js";
+import renderFinalScreen from "./screens/finalScreen.js";
 
 const socket = io("/", { path: "/real-time" });
 
@@ -29,6 +30,10 @@ function renderRoute(currentRoute) {
     case "/gameOver":
       clearScripts();
       renderGameOverScreen(currentRoute?.data);
+      break;
+    case "/end":
+      clearScripts();
+      renderFinalScreen(currentRoute?.data);
       break;
     default:
       const app = document.getElementById("app");
@@ -64,5 +69,11 @@ async function makeRequest(url, method, body) {
     return { success: false, error: error.message };
   }
 }
+
+export let gameHasEnded = false; 
+socket.on("endGame", ({ winner, allPlayers }) => {
+  gameHasEnded = true;              
+  navigateTo("/end", { winner, allPlayers });
+});
 
 export { navigateTo, socket, makeRequest };

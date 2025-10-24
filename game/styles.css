@@ -98,7 +98,29 @@ h2 {
 p {
   animation: fadeInSlide 1.5s ease-out;
 }
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #7a7a7a;
+  margin-bottom: 15px;
+}
+.nickname {
+  flex: 1 1 20%;
+  font-weight: bold;
+}
 
+.role {
+  flex: 1 1 30%;
+  text-align: center;
+}
+
+.points {
+  flex: 0 0 80px;
+  text-align: right;
+  font-weight: bold;
+}
 @keyframes fadeInScale {
   0% {
     opacity: 0;

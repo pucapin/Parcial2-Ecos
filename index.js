@@ -20,6 +20,7 @@ app.use("/results", express.static(path.join(__dirname, "results-screen")));
 app.use("/api", playersRouter);
 app.use("/api/game", gameRouter);
 
+
 // Services
 initSocketInstance(httpServer);
 
